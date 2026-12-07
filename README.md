@@ -108,3 +108,18 @@ The presentation's technology list does not prove that every item was implemente
 - Add rigorous leakage-safe evaluation and report verified results.
 - Add genuine screenshots from the running reconstructed app.
 - Implement and evaluate synthetic-data or GenAI experiments only when actually built.
+
+
+## Validation and dataset guidance
+
+- [Dataset format and responsible-use guide](data/DATASET_GUIDE.md)
+- [Local setup and validation checklist](docs/SETUP_AND_VALIDATION.md)
+- [Basic automated tests](tests/test_pipeline.py)
+
+Run the checks from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+These tests are included but have not yet been executed in the user's environment. The built-in sample data remains synthetic and illustrative.
