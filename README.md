@@ -6,30 +6,64 @@
 </p>
 
 <p align="center">
-  <a href="https://cyber-attack-predictor-yvwf2tuvso55okfkwdsjms.streamlit.app/"><strong>🚀 Launch Live Streamlit App</strong></a>
+  <a href="https://cyber-attack-predictor-yvwf2tuvso55okfkwdsjms.streamlit.app/"><strong>🚀 Open previously deployed Streamlit app</strong></a>
   &nbsp; | &nbsp;
-  <a href="docs/PROJECT_PRESENTATION.md">Project Documentation</a>
+  <a href="docs/PROJECT_PRESENTATION.md">Original presentation notes</a>
+  &nbsp; | &nbsp;
+  <a href="docs/RECONSTRUCTION_NOTICE.md">Reconstruction notice</a>
 </p>
 
 ---
 
-## Live application
-
-The project has a Streamlit web application deployment:
-
-**[Open Cyber Attack Predictor](https://cyber-attack-predictor-yvwf2tuvso55okfkwdsjms.streamlit.app/)**
-
-The link above was provided by the project owner. Open it in a browser to view the deployed application.
-
 ## Project overview
 
-This academic project explores how traditional Machine Learning and Generative Artificial Intelligence can support cyberattack prediction and proactive cybersecurity. This repository documents the project presentation and its live application, while clearly separating verified material from any future reconstruction work.
+This academic project explores cyberattack prediction using traditional Machine Learning and discusses Generative AI and synthetic data as possible approaches for cybersecurity. This repository contains documentation based on the project presentation and a **new educational reconstruction** of a basic ML demonstration.
 
-## Problem context
+> **Important:** The original college source code was not available. The Python files in this repository are newly reconstructed and are not claimed to be the exact code used in the original college project. The previously deployed Streamlit URL was supplied by the project owner; this reconstructed `app.py` is not verified as the source of that existing deployment.
 
-Cyber threats evolve rapidly. Traditional models learn from historical and labelled data, which can make it difficult to respond to new or previously unseen attack patterns. The original presentation proposes exploring generative approaches and synthetic data to address data scarcity, privacy, and adaptability challenges.
+## Run the reconstructed demo locally
 
-## Objectives
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+The app creates synthetic demonstration data by default. You can also upload a labelled CSV with numeric feature columns and a target column (default target name: `label`).
+
+## Repository structure
+
+| Path | Description |
+|---|---|
+| `app.py` | Streamlit interface for the reconstructed ML demo |
+| `requirements.txt` | Python dependencies |
+| `src/data_preprocessing.py` | Synthetic demo data and numeric feature preparation |
+| `src/model_training.py` | Random Forest training and held-out evaluation |
+| `notebooks/cyber_attack_prediction_demo.ipynb` | Reproducible notebook for the demo workflow |
+| `data/README.md` | Dataset status and guidance |
+| `models/README.md` | Trained model artifact status |
+| `docs/PROJECT_PRESENTATION.md` | Notes based on the original project presentation |
+| `docs/STREAMLIT_APPLICATION.md` | Notes about the supplied deployed app URL |
+| `docs/RECONSTRUCTION_NOTICE.md` | Scope, limitations, and run instructions |
+
+## What the reconstructed demo does
+
+- Generates an illustrative synthetic dataset with normal/attack labels.
+- Accepts an optional labelled CSV upload.
+- Prepares numeric features and validates the target column.
+- Trains a Random Forest classifier.
+- Displays held-out accuracy, a confusion matrix, and a classification report.
+
+### Data and evaluation caveats
+
+The built-in sample is synthetic, not captured network traffic. Its metrics are only a software demonstration and must not be represented as real-world cyberattack detection performance. No real-world dataset is bundled, and no trained model binary is committed; the model is trained when the user clicks the training button.
+
+This reconstruction does **not** currently implement GANs, LLMs, GenAI threat generation, or a production intrusion-detection system. Those topics are part of the academic project theme/presentation, not features claimed for this demo.
+
+## Problem context from the original presentation
+
+Cyber threats evolve rapidly. The presentation discusses limitations of approaches trained on historical labelled data and proposes exploring generative approaches and synthetic data to address data scarcity, privacy, and adaptability.
+
+## Objectives listed in the presentation
 
 - Understand synthetic data and its role in data augmentation.
 - Explore Machine Learning for data augmentation.
@@ -38,7 +72,7 @@ Cyber threats evolve rapidly. Traditional models learn from historical and label
 - Explore use cases in emerging technologies.
 - Study cyber-threat prediction and proactive defence.
 
-## Approach described in the original presentation
+## Approach described in the presentation
 
 ### Traditional machine learning
 
@@ -46,22 +80,13 @@ The presentation discusses Support Vector Machines, Random Forests, neural netwo
 
 ### Proposed Generative AI approach
 
-The proposed system explores Generative AI to analyse network activities, learn normal and malicious behaviour patterns, generate or simulate possible event patterns, identify suspicious activity, and support early alerts.
+The presentation explores using Generative AI to analyse network activities, learn normal and malicious behaviour patterns, simulate possible event patterns, identify suspicious activity, and support early alerts.
 
 ## Technologies named in the presentation
 
-- Python
-- Scikit-learn
-- Synthetic Data Vault (SDV)
-- Pydbgen
-- SymPy
-- Generative Adversarial Networks (GANs)
-- Large Language Models (LLMs)
-- Jupyter Notebook
-- PyCharm
-- Streamlit (deployment link)
+Python, Scikit-learn, Synthetic Data Vault (SDV), Pydbgen, SymPy, GANs, LLMs, Jupyter Notebook, and PyCharm.
 
-> The original presentation lists the tools and methods above as part of the project approach. This list does not claim that every method was implemented in the original college submission or that the live app uses every listed technology.
+The presentation's technology list does not prove that every item was implemented in the original submission or is used by this reconstructed app.
 
 ## Research gaps identified
 
@@ -77,23 +102,9 @@ The proposed system explores Generative AI to analyse network activities, learn 
 **Project guide:** Mr. B. Avinash  
 **Project coordinator:** Mrs. J. Bhargavi
 
-## Repository contents
+## Next improvements
 
-| Path | Description |
-|---|---|
-| `docs/PROJECT_PRESENTATION.md` | Notes based on the original project presentation |
-| `README.md` | Project overview and live application link |
-
-## Reproducibility and project status
-
-The original college source-code files are currently unavailable. The repository documentation is based on the team's project presentation, and the live application URL was supplied by the project owner.
-
-Any code, datasets, experiments, or evaluation metrics newly added to this repository will be identified as reconstructed work and verified by running it. No model accuracy or experimental result is claimed until it has been produced and checked.
-
-## Future repository improvements
-
-- Add the source code used by the deployed Streamlit application, if available.
-- Document the dataset and preprocessing steps.
-- Add reproducible model-training notebooks and evaluation metrics.
-- Include genuine screenshots of the running application.
-- Document any synthetic-data or Generative AI experiments that are actually implemented.
+- Replace synthetic demo data with a documented, licensed public cybersecurity dataset.
+- Add rigorous leakage-safe evaluation and report verified results.
+- Add genuine screenshots from the running reconstructed app.
+- Implement and evaluate synthetic-data or GenAI experiments only when actually built.
