@@ -1,5 +1,7 @@
-# Models directory
+# Model artifacts
 
-No trained model artifact is committed yet. The reconstructed Streamlit app trains a Random Forest model at runtime using either the synthetic demo sample or a user-uploaded labelled CSV.
+The repository currently contains no trained binary model. The file cicids2017_random_forest.joblib is generated only after downloading the real CICIDS2017 CSV files and successfully running:
 
-If a model is later saved, document its dataset, training procedure, feature schema, evaluation results, and version here. Do not commit sensitive or very large files.
+python src/train_cicids2017.py --data-dir data/raw --output-dir models
+
+The same command writes cicids2017_metrics.json. Do not commit metrics or claim accuracy until they are produced by an actual run on the publisher dataset. Large model artifacts may be better stored as release assets or external artifact storage rather than Git history.
