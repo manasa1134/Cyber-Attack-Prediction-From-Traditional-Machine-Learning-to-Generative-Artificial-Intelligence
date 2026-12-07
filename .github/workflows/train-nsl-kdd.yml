@@ -2,6 +2,11 @@ name: Train NSL-KDD model
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "data/nsl_kdd_sample.csv"
+      - "train_nsl_kdd.py"
+      - ".github/workflows/train-nsl-kdd.yml"
 
 permissions:
   contents: write
