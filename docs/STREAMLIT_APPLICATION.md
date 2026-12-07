@@ -1,13 +1,8 @@
-# Live Streamlit application
+# Previously deployed Streamlit application
 
-## Application URL
+URL supplied by the project owner:
+https://cyber-attack-predictor-yvwf2tuvso55okfkwdsjms.streamlit.app/
 
-[Cyber Attack Predictor — Open Streamlit App](https://cyber-attack-predictor-yvwf2tuvso55okfkwdsjms.streamlit.app/)
+The URL is preserved in the README. An external check from this environment could not retrieve the app, so its current availability and deployed source revision are **not verified**. The URL being present does not prove that the application is currently running or that it uses this repository's code.
 
-This deployment URL was provided by the project owner and is linked from the repository README.
-
-## Source-code note
-
-The original college source-code files are currently unavailable in the local project materials. This repository's documentation is based on the original project presentation. The source code for the deployed application has not yet been added here, so the exact implementation, dataset, and model configuration cannot be documented from the URL alone.
-
-When the application source is recovered, add the actual Python files, dependency list, dataset description, and verified run instructions. Do not add invented model metrics or claim methods that are not present in the code.
+To verify deployment: open the URL in a browser, confirm the app loads, check its visible features, and compare the Streamlit deployment's GitHub repository/branch/file settings with this repository. Record the date and result after a successful manual check.
