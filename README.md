@@ -123,3 +123,9 @@ python -m unittest discover -s tests -v
 ```
 
 These tests are included but have not yet been executed in the user's environment. The built-in sample data remains synthetic and illustrative.
+
+
+## Real benchmark dataset workflow (added)
+A reproducible CICIDS2017 training script is available at [src/train_cicids2017.py](src/train_cicids2017.py). Follow [data/DATASET_GUIDE.md](data/DATASET_GUIDE.md) to obtain the real labeled network-flow CSV files from the Canadian Institute for Cybersecurity and train a model locally. The raw dataset and trained binary are not included because they must be downloaded and generated first.
+
+The original college source code remains unavailable; this repository's source is a clearly labeled reconstruction. Generative AI features are not implemented. The previously deployed Streamlit URL is preserved, but current deployment availability and source linkage remain unverified.
