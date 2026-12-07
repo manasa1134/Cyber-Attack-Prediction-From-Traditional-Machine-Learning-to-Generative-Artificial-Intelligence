@@ -1,0 +1,31 @@
+name: Train NSL-KDD model
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  train-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt joblib
+      - name: Train model and save metrics
+        run: python train_nsl_kdd.py
+      - name: Commit trained model and metrics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/nsl_kdd_random_forest.joblib models/training_metrics.json
+          git commit -m "Add trained NSL-KDD Random Forest model" || echo "No changes to commit"
+          git push
