@@ -31,6 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models/nsl_kdd_random_forest.joblib models/training_metrics.json
+          # Model binaries are intentionally ignored by .gitignore; force-add this generated benchmark artifact.
+          git add -f models/nsl_kdd_random_forest.joblib models/training_metrics.json
           git commit -m "Add trained NSL-KDD Random Forest model" || echo "No changes to commit"
           git push
