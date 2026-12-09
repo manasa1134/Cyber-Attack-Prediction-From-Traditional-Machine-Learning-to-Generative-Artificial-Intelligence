@@ -55,7 +55,7 @@ The app creates synthetic demonstration data by default. You can also upload a l
 
 ### Data and evaluation caveats
 
-The built-in sample is synthetic, not captured network traffic. Its metrics are only a software demonstration and must not be represented as real-world cyberattack detection performance. No real-world dataset is bundled, and no trained model binary is committed; the model is trained when the user clicks the training button.
+The app's built-in sample is synthetic, not captured network traffic. Its metrics are only a software demonstration and must not be represented as real-world cyberattack detection performance. The repository separately includes a balanced 6,000-row NSL-KDD benchmark sample for the offline training script; the Streamlit app does not load that sample automatically. No trained model binary is committed by the app; the model is trained when the user clicks the training button.
 
 This reconstruction does **not** currently implement GANs, LLMs, GenAI threat generation, or a production intrusion-detection system. Those topics are part of the academic project theme/presentation, not features claimed for this demo.
 
@@ -125,7 +125,9 @@ python -m unittest discover -s tests -v
 These tests are included but have not yet been executed in the user's environment. The built-in sample data remains synthetic and illustrative.
 
 
-## Real benchmark dataset workflow (added)
-A reproducible CICIDS2017 training script is available at [src/train_cicids2017.py](src/train_cicids2017.py). Follow [data/DATASET_GUIDE.md](data/DATASET_GUIDE.md) to obtain the real labeled network-flow CSV files from the Canadian Institute for Cybersecurity and train a model locally. The raw dataset and trained binary are not included because they must be downloaded and generated first.
+## Benchmark dataset workflows
+
+- **NSL-KDD sample:** The repository includes a balanced 6,000-row sample (`data/nsl_kdd_sample.csv`). Run `python train_nsl_kdd.py` to train a Random Forest and produce a metrics report. GitHub Actions also runs this training workflow when its inputs change. This is a benchmark sample, not live traffic or production performance.
+- **CICIDS2017:** A separate training script is available at [src/train_cicids2017.py](src/train_cicids2017.py). Follow [data/DATASET_GUIDE.md](data/DATASET_GUIDE.md) to obtain the full labeled network-flow CSV files from the Canadian Institute for Cybersecurity and train a model locally. The raw CICIDS2017 files and resulting model are not included because they must be downloaded and generated first.
 
 The original college source code remains unavailable; this repository's source is a clearly labeled reconstruction. Generative AI features are not implemented. The previously deployed Streamlit URL is preserved, but current deployment availability and source linkage remain unverified.
